@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Q-Principle Research — Principi Universali, Applicazioni Reali</title>
+    <meta name="description" content="Ricerca indipendente su grafene, crittografia e principi universali. 20 anni di ricerca. Brevetti in fase di deposito. Sicilia orientale.">
+    <meta name="keywords" content="Q-Principle Research, grafene, crittografia, costante struttura fine, 137, ricerca indipendente, Sicilia, Etna">
+    <meta property="og:title" content="Q-Principle Research">
+    <meta property="og:description" content="Principi universali applicati a grafene, crittografia e tecnologie avanzate.">
+    <meta property="og:type" content="website">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-deep: #0a0a0f;
+            --bg-surface: #12121a;
+            --bg-card: #1a1a25;
+            --border-subtle: rgba(255, 255, 255, 0.06);
+            --text-primary: #e8e4df;
+            --text-secondary: #9a9590;
+            --text-muted: #5a5652;
+            --accent-warm: #c4763a;
+            --accent-gold: #d4a853;
+            --accent-ember: #a85a2a;
+            --accent-cool: #4a7a8a;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--bg-deep);
+            color: var(--text-primary);
+            line-height: 1.7;
+            font-weight: 300;
+            overflow-x: hidden;
+        }
+
+        /* --- GRAIN OVERLAY --- */
+        body::after {
+            content: '';
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+            pointer-events: none;
+            z-index: 9999;
+        }
+
+        /* --- HERO --- */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 4rem 2rem;
+            position: relative;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -20%;
+            right: -10%;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(ellipse, rgba(196, 118, 58, 0.07) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .hero-inner {
+            max-width: 900px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        .hero-label {
+            font-size: 0.75rem;
+            letter-spacing: 0.3em;
+            text-transform: uppercase;
+            color: var(--accent-warm);
+            margin-bottom: 2.5rem;
+            font-weight: 500;
+            opacity: 0;
+            animation: fadeUp 0.8s ease 0.2s forwards;
+        }
+
+        .hero-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(2.8rem, 6vw, 5rem);
+            font-weight: 600;
+            line-height: 1.1;
+            margin-bottom: 1rem;
+            opacity: 0;
+            animation: fadeUp 0.8s ease 0.4s forwards;
+        }
+
+        .hero-title em {
+            font-style: italic;
+            color: var(--accent-gold);
+        }
+
+        .hero-subtitle {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(1.1rem, 2.2vw, 1.5rem);
+            color: var(--text-secondary);
+            margin-bottom: 3rem;
+            font-weight: 400;
+            font-style: italic;
+            opacity: 0;
+            animation: fadeUp 0.8s ease 0.6s forwards;
+        }
+
+        .hero-line {
+            width: 60px;
+            height: 1px;
+            background: var(--accent-warm);
+            margin-bottom: 2rem;
+            opacity: 0;
+            animation: fadeUp 0.8s ease 0.7s forwards;
+        }
+
+        .hero-desc {
+            max-width: 600px;
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            line-height: 1.9;
+            opacity: 0;
+            animation: fadeUp 0.8s ease 0.8s forwards;
+        }
+
+        /* --- NAVIGATION --- */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 1.5rem 2rem;
+            z-index: 100;
+            background: linear-gradient(180deg, var(--bg-deep) 0%, transparent 100%);
+        }
+
+        nav .nav-inner {
+            max-width: 900px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-brand {
+            font-family: 'DM Sans', sans-serif;
+            font-size: 0.8rem;
+            font-weight: 600;
+            letter-spacing: 0.15em;
+            color: var(--text-primary);
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            font-size: 0.75rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent-warm);
+        }
+
+        /* --- SECTIONS --- */
+        section {
+            padding: 6rem 2rem;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .section-label {
+            font-size: 0.7rem;
+            letter-spacing: 0.3em;
+            text-transform: uppercase;
+            color: var(--accent-warm);
+            margin-bottom: 1.5rem;
+            font-weight: 500;
+        }
+
+        .section-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+            font-weight: 600;
+            line-height: 1.2;
+            margin-bottom: 2rem;
+        }
+
+        .section-text {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            line-height: 1.9;
+            max-width: 640px;
+        }
+
+        .section-text + .section-text {
+            margin-top: 1.2rem;
+        }
+
+        /* --- DIVIDER --- */
+        .divider {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .divider-line {
+            height: 1px;
+            background: var(--border-subtle);
+        }
+
+        /* --- CONSTANT DISPLAY --- */
+        .constant-display {
+            margin: 4rem 0;
+            padding: 3rem 0;
+            text-align: center;
+        }
+
+        .constant-number {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(4rem, 10vw, 8rem);
+            font-weight: 700;
+            color: var(--accent-gold);
+            line-height: 1;
+            opacity: 0.9;
+        }
+
+        .constant-name {
+            font-size: 0.75rem;
+            letter-spacing: 0.3em;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            margin-top: 1rem;
+        }
+
+        .constant-desc {
+            font-family: 'Cormorant Garamond', serif;
+            font-style: italic;
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+            margin-top: 0.5rem;
+        }
+
+        /* --- PIPELINE GRID --- */
+        .pipeline-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1px;
+            background: var(--border-subtle);
+            margin: 3rem 0;
+            border: 1px solid var(--border-subtle);
+        }
+
+        .pipeline-item {
+            background: var(--bg-surface);
+            padding: 2rem;
+            transition: background 0.3s;
+        }
+
+        .pipeline-item:hover {
+            background: var(--bg-card);
+        }
+
+        .pipeline-item .pip-label {
+            font-size: 0.65rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            margin-bottom: 0.5rem;
+        }
+
+        .pipeline-item .pip-name {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.15rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .pipeline-item .pip-desc {
+            font-size: 0.82rem;
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+
+        .pipeline-item .pip-status {
+            display: inline-block;
+            margin-top: 1rem;
+            font-size: 0.65rem;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            padding: 0.25rem 0.6rem;
+            border: 1px solid;
+            font-weight: 500;
+        }
+
+        .status-protected {
+            color: var(--accent-gold);
+            border-color: rgba(212, 168, 83, 0.3);
+        }
+
+        .status-dev {
+            color: var(--accent-cool);
+            border-color: rgba(74, 122, 138, 0.3);
+        }
+
+        .status-validated {
+            color: #6a9a5a;
+            border-color: rgba(106, 154, 90, 0.3);
+        }
+
+        /* --- BOOK SECTION --- */
+        .book-block {
+            margin: 3rem 0;
+            padding: 3rem;
+            background: var(--bg-surface);
+            border-left: 2px solid var(--accent-warm);
+        }
+
+        .book-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.6rem;
+            font-weight: 700;
+            font-style: italic;
+            margin-bottom: 0.5rem;
+        }
+
+        .book-meta {
+            font-size: 0.82rem;
+            color: var(--text-muted);
+            margin-bottom: 1.5rem;
+        }
+
+        .book-desc {
+            color: var(--text-secondary);
+            font-size: 0.92rem;
+            line-height: 1.8;
+        }
+
+        /* --- CREDENTIALS --- */
+        .credentials {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+
+        .credential-item {
+            text-align: center;
+        }
+
+        .credential-number {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2.4rem;
+            font-weight: 700;
+            color: var(--accent-gold);
+        }
+
+        .credential-label {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            margin-top: 0.3rem;
+        }
+
+        /* --- CONTACT --- */
+        .contact-block {
+            margin: 3rem 0;
+            padding: 3rem;
+            border: 1px solid var(--border-subtle);
+            text-align: center;
+        }
+
+        .contact-block .section-title {
+            margin-bottom: 1rem;
+        }
+
+        .contact-email {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.3rem;
+            color: var(--accent-warm);
+            text-decoration: none;
+            border-bottom: 1px solid rgba(196, 118, 58, 0.3);
+            padding-bottom: 2px;
+            transition: border-color 0.3s;
+        }
+
+        .contact-email:hover {
+            border-color: var(--accent-warm);
+        }
+
+        .contact-note {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            margin-top: 1.5rem;
+            font-style: italic;
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            padding: 3rem 2rem;
+            text-align: center;
+            font-size: 0.72rem;
+            color: var(--text-muted);
+            letter-spacing: 0.05em;
+        }
+
+        footer a {
+            color: var(--text-secondary);
+            text-decoration: none;
+        }
+
+        footer a:hover {
+            color: var(--accent-warm);
+        }
+
+        /* --- ANIMATIONS --- */
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.7s ease, transform 0.7s ease;
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* --- RESPONSIVE --- */
+        @media (max-width: 700px) {
+            .pipeline-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .credentials {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .hero {
+                padding: 6rem 1.5rem 4rem;
+            }
+
+            section {
+                padding: 4rem 1.5rem;
+            }
+
+            .book-block, .contact-block {
+                padding: 2rem 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="nav-inner">
+            <a href="#" class="nav-brand">Q · PRINCIPLE</a>
+            <ul class="nav-links">
+                <li><a href="#principio">Principio</a></li>
+                <li><a href="#pipeline">Pipeline</a></li>
+                <li><a href="#libro">Libro</a></li>
+                <li><a href="#contatto">Contatto</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <header class="hero">
+        <div class="hero-inner">
+            <div class="hero-label">Ricerca Indipendente · Sicilia Orientale</div>
+            <h1 class="hero-title">Q-Principle<br><em>Research</em></h1>
+            <p class="hero-subtitle">Principi universali. Applicazioni reali.</p>
+            <div class="hero-line"></div>
+            <p class="hero-desc">
+                Ricerca ventennale su una costante fondamentale della fisica — α&nbsp;=&nbsp;1/137 — applicata a grafene, crittografia e tecnologie energetiche. Brevetti in fase di deposito. Sede operativa sull'Etna, a 30&nbsp;km dal più grande investimento europeo in carburo di silicio.
+            </p>
+        </div>
+    </header>
+
+    <div class="divider"><div class="divider-line"></div></div>
+
+    <section id="principio">
+        <div class="reveal">
+            <div class="section-label">Il fondamento</div>
+            <h2 class="section-title">Una costante governa l'interazione<br>tra luce e materia</h2>
+
+            <div class="constant-display">
+                <div class="constant-number">137</div>
+                <div class="constant-name">Costante di struttura fine &middot; α = 1/137.036</div>
+                <div class="constant-desc">La misura dell'interazione tra fotoni ed elettroni</div>
+            </div>
+
+            <p class="section-text">
+                La costante di struttura fine è il numero più fondamentale della fisica. Determina come la luce interagisce con la materia, la stabilità degli atomi, la chimica di ogni elemento. Feynman la chiamò "uno dei più grandi dannati misteri della fisica."
+            </p>
+            <p class="section-text">
+                Il nostro lavoro dimostra che questo principio genera predizioni verificabili e applicazioni pratiche in campi apparentemente non correlati: dalle proprietà ottiche del grafene alla dinamica dei sistemi crittografici, dall'equilibrio ionico biologico ai processi energetici.
+            </p>
+            <p class="section-text">
+                Il grafene assorbe esattamente πα = 2,3% della luce incidente. Questo valore dipende solo da costanti fondamentali. La domanda è: se α governa l'assorbimento, cosa governa tutto il resto?
+            </p>
+        </div>
+    </section>
+
+    <div class="divider"><div class="divider-line"></div></div>
+
+    <section id="pipeline">
+        <div class="reveal">
+            <div class="section-label">Proprietà intellettuale</div>
+            <h2 class="section-title">Pipeline brevetti</h2>
+            <p class="section-text">
+                Nove asset in varie fasi di sviluppo. Tre con data certa via PEC. Tutti derivati dallo stesso principio teorico applicato a domini diversi.
+            </p>
+        </div>
+
+        <div class="pipeline-grid reveal">
+            <div class="pipeline-item">
+                <div class="pip-label">Crittografia</div>
+                <div class="pip-name">5-Phase Soliton Cipher</div>
+                <div class="pip-desc">Sistema crittografico a stato dinamico continuo. Codice open source su GitHub. Sottoposto a review pubblica.</div>
+                <span class="pip-status status-protected">Data certa</span>
+            </div>
+            <div class="pipeline-item">
+                <div class="pip-label">Sicurezza</div>
+                <div class="pip-name">WuMen Authentication</div>
+                <div class="pip-desc">Sistema di autenticazione con protezione anti-coercizione integrata.</div>
+                <span class="pip-status status-protected">Data certa</span>
+            </div>
+            <div class="pipeline-item">
+                <div class="pip-label">Fotovoltaico</div>
+                <div class="pip-name">Grafene Multistrato α-calibrato</div>
+                <div class="pip-desc">Architettura fotovoltaica con spaziatura derivata dalla costante di struttura fine.</div>
+                <span class="pip-status status-dev">Sviluppo</span>
+            </div>
+            <div class="pipeline-item">
+                <div class="pip-label">Semiconduttori</div>
+                <div class="pip-name">Grafene-Argento Chip</div>
+                <div class="pip-desc">Architettura zero-gap processore-memoria su substrato grafene con interconnessioni in argento.</div>
+                <span class="pip-status status-protected">Data certa</span>
+            </div>
+            <div class="pipeline-item">
+                <div class="pip-label">Neuroscienze</div>
+                <div class="pip-name">Interfaccia Neurale</div>
+                <div class="pip-desc">Interfaccia a scala canali ionici (0,34 nm). Unica architettura compatibile con la dimensione biologica reale.</div>
+                <span class="pip-status status-dev">Sviluppo</span>
+            </div>
+            <div class="pipeline-item">
+                <div class="pip-label">Energia</div>
+                <div class="pip-name">Denuclearizzazione Elettrolitica</div>
+                <div class="pip-desc">Processo diretto di trasmutazione mediante elettrolisi a temperatura ambiente.</div>
+                <span class="pip-status status-dev">Sviluppo</span>
+            </div>
+            <div class="pipeline-item">
+                <div class="pip-label">Automotive</div>
+                <div class="pip-name">Antifurto Dinamico</div>
+                <div class="pip-desc">Sistema di protezione veicolare basato su crittografia a stato continuo.</div>
+                <span class="pip-status status-dev">Sviluppo</span>
+            </div>
+            <div class="pipeline-item">
+                <div class="pip-label">Finanza</div>
+                <div class="pip-name">Anti-Coercizione Bancaria</div>
+                <div class="pip-desc">Protocollo di protezione transazioni sotto costrizione fisica.</div>
+                <span class="pip-status status-dev">Sviluppo</span>
+            </div>
+        </div>
+
+        <p class="section-text reveal" style="font-size: 0.82rem; color: var(--text-muted); font-style: italic;">
+            Yin-Yang Crypto Token rappresenta il nono asset. I dettagli tecnici dei brevetti non sono divulgati pubblicamente.
+        </p>
+    </section>
+
+    <div class="divider"><div class="divider-line"></div></div>
+
+    <section id="libro">
+        <div class="reveal">
+            <div class="section-label">Pubblicazione</div>
+            <h2 class="section-title">Il libro</h2>
+        </div>
+
+        <div class="book-block reveal">
+            <div class="book-title">La Salute al Contrario</div>
+            <div class="book-meta">400+ pagine · 14 capitoli · 400+ fonti verificabili · In fase di editing finale</div>
+            <p class="book-desc">
+                Il corpo umano rinnova 3,8 milioni di cellule al secondo. La qualità di quel rinnovo dipende da un rapporto ionico — Na/K ~19,7:1 — nel liquido extracellulare. George Ohsawa intuì questo principio nel 1929, con carta e matita. La scienza moderna lo conferma senza citarlo. Questo libro documenta la convergenza, capitolo per capitolo, tra un'intuizione ignorata e scoperte che arrivano 60-100 anni dopo.
+            </p>
+        </div>
+
+        <div class="credentials reveal">
+            <div class="credential-item">
+                <div class="credential-number">20</div>
+                <div class="credential-label">Anni di ricerca</div>
+            </div>
+            <div class="credential-item">
+                <div class="credential-number">158+</div>
+                <div class="credential-label">Sessioni AI collaborative</div>
+            </div>
+            <div class="credential-item">
+                <div class="credential-number">25.000+</div>
+                <div class="credential-label">Pagine documentate</div>
+            </div>
+        </div>
+    </section>
+
+    <div class="divider"><div class="divider-line"></div></div>
+
+    <section id="chi">
+        <div class="reveal">
+            <div class="section-label">Chi siamo</div>
+            <h2 class="section-title">Quintilio Menicocci</h2>
+            <p class="section-text">
+                76 anni. Ex ragioniere. Agricoltore sull'Etna — 14 ettari di terra vulcanica coltivata senza chimica da 20 anni. Ricercatore indipendente dal 2005 sui principi universali formulati da George Ohsawa nel 1929.
+            </p>
+            <p class="section-text">
+                La ricerca è condotta in collaborazione con Claude (Anthropic) attraverso un processo documentato di verifica incrociata. Ogni affermazione è tracciabile a fonti peer-reviewed. Il metodo — R.D.P., Random Deductive Process — utilizza domande strategiche per far emergere contraddizioni nei paradigmi accettati.
+            </p>
+            <p class="section-text" style="margin-top: 2rem; color: var(--text-muted); font-style: italic; font-size: 0.88rem;">
+                "Geim e Novosëlov hanno vinto il Nobel con scotch e matita.<br>
+                Il prossimo passo richiede qualcosa di più."
+            </p>
+        </div>
+    </section>
+
+    <div class="divider"><div class="divider-line"></div></div>
+
+    <section id="contatto">
+        <div class="contact-block reveal">
+            <div class="section-label">Contatto</div>
+            <h2 class="section-title">Parliamone</h2>
+            <p class="section-text" style="margin: 0 auto 2rem; text-align: center;">
+                Per collaborazioni, finanziamenti, o accesso alle predizioni verificabili.
+            </p>
+            <a href="mailto:q.menicocci@pec.it" class="contact-email">q.menicocci@pec.it</a>
+            <p class="contact-note">Sicilia orientale · Area STMicroelectronics Catania</p>
+        </div>
+    </section>
+
+    <footer>
+        <p>Q-Principle Research · 2026</p>
+        <p style="margin-top: 0.5rem;">
+            <a href="https://github.com/soliton-cell/5PSC" target="_blank" rel="noopener">GitHub</a>
+        </p>
+        <p style="margin-top: 1rem; font-size: 0.65rem;">
+            Questo sito non costituisce offerta vincolante né sollecitazione di investimento.
+        </p>
+    </footer>
+
+    <script>
+        // Intersection Observer for reveal animations
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        });
+
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    </script>
+
+</body>
+</html>
